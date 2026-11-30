@@ -13,5 +13,14 @@
   "author": "AnndreJunior",
   "type": "module",
   "main": "server.js",
-  "scripts": {}
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier . --write"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
 }
