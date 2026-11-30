@@ -1,0 +1,17 @@
+{
+  "name": "upload-musicas",
+  "description": "Sistema simples para upload de músicas para um self-hosting com navidrome.",
+  "homepage": "https://github.com/AnndreJunior/upload-musicas#readme",
+  "bugs": {
+    "url": "https://github.com/AnndreJunior/upload-musicas/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnndreJunior/upload-musicas.git"
+  },
+  "license": "UNLICENSED",
+  "author": "AnndreJunior",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {}
+}
