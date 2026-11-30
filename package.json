@@ -12,8 +12,9 @@
   "license": "UNLICENSED",
   "author": "AnndreJunior",
   "type": "module",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
+    "dev": "node --watch --env-file=.env src/server.js",
     "lint": "eslint .",
     "format": "prettier . --write"
   },
