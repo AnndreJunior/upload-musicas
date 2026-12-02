@@ -62,7 +62,11 @@ const server = http.createServer(async (req, res) => {
         await unlink(tmpUploadDir).catch(() => {})
         throw error
       }
+      return
     }
+
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
+    res.end('Rota não encontrada')
   } catch (error) {
     logger.logError('Erro inesperado', error, { url: req?.url })
     json(res, 500, { error: 'Erro interno do servidor.' })
