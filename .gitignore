@@ -1,3 +1,7 @@
+# Tmp folder
+tmp/*
+!tmp/.gitkeep
+
 # Logs
 logs
 *.log
