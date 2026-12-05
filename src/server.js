@@ -6,6 +6,7 @@ import { mkdir, unlink, rename } from 'node:fs/promises'
 import { createWriteStream } from 'node:fs'
 import path from 'node:path'
 import { pipeline } from 'node:stream/promises'
+import loadStaticFiles from './load-static-files.js'
 
 const ALLOWED_EXTENSIONS = new Set(['.mp3', '.m4a'])
 
@@ -16,6 +17,9 @@ if (!UPLOAD_DIR) {
 
 const server = http.createServer(async (req, res) => {
   try {
+    const staticSent = await loadStaticFiles(req, res)
+    if (staticSent) return
+
     if (req?.url === '/upload' && req?.method === 'POST') {
       if (!(await directoryExists(UPLOAD_DIR))) {
         throw new Error('Diretório de uploads não foi criado.')
