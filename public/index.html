@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-Br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload de Músicas</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <div class="card">
+      <form id="upload-form">
+        <h2>Selecione suas músicas</h2>
+        <input
+          id="files-input"
+          type="file"
+          multiple
+          accept=".mp3,.m4a,.flac"
+          hidden
+        />
+        <label for="files-input" class="btn btn-browse">Navegar...</label>
+        <ul class="files-list">
+          <li>Nenhum arquivo selecionado.</li>
+        </ul>
+
+        <div>
+          <button class="btn btn-send" type="submit">Enviar</button>
+          <button class="btn btn-clear" type="button">Limpar</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
