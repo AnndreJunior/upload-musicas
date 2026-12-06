@@ -7,7 +7,17 @@ const uploadForm = document.querySelector('#upload-form')
 /** @type {HTMLInputElement} */
 const filesInput = document.querySelector('#files-input')
 
+const btnSendLabel = btnSend.querySelector('.btn-label')
+
 let selectedFiles = []
+
+function setSending(isSending) {
+  btnSend.classList.toggle('is-loading', isSending)
+  btnSend.classList.toggle('btn-disabled', isSending)
+  btnSend.setAttribute('aria-busy', String(isSending))
+  btnSendLabel.textContent = isSending ? 'Enviando...' : 'Enviar'
+  btnClear.classList.toggle('btn-disabled', isSending)
+}
 
 function clearSelectedFiles() {
   selectedFiles = []
@@ -83,32 +93,37 @@ filesInput.addEventListener('change', () => {
 
 uploadForm.addEventListener('submit', async (event) => {
   event.preventDefault()
-  const failedFiles = []
-
-  ;[btnSend, btnClear].forEach((btn) => btn.classList.add('btn-disabled'))
 
   if (selectedFiles.length === 0) {
     alert('Nenhuma música selecionada para upload.')
     return
   }
 
-  for (const file of selectedFiles) {
-    try {
-      const response = await fetch('/upload', {
-        method: 'POST',
-        headers: {
-          'x-filename': file.name,
-        },
-        body: file,
-      })
+  const failedFiles = []
 
-      if (!response.ok) {
+  setSending(true)
+
+  try {
+    for (const file of selectedFiles) {
+      try {
+        const response = await fetch('/upload', {
+          method: 'POST',
+          headers: {
+            'x-filename': file.name,
+          },
+          body: file,
+        })
+
+        if (!response.ok) {
+          failedFiles.push(file.name)
+        }
+      } catch (err) {
+        console.error(err)
         failedFiles.push(file.name)
       }
-    } catch (err) {
-      console.error(err)
-      failedFiles.push(file.name)
     }
+  } finally {
+    setSending(false)
   }
 
   if (failedFiles.length > 0) {
@@ -116,8 +131,6 @@ uploadForm.addEventListener('submit', async (event) => {
   } else {
     alert('Todas as músicas foram enviadas com sucesso!')
   }
-
-  ;[btnSend, btnClear].forEach((btn) => btn.classList.remove('btn-disabled'))
 
   clearSelectedFiles()
 })

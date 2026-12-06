@@ -76,12 +76,43 @@ input[type='file']::file-selector-button {
 }
 
 .btn-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background-color: #7c3aed;
   color: #ffff;
   border: 1px solid #6d28d9;
 }
 .btn-send:hover {
   background-color: #8942fa;
+}
+
+.btn-send.is-loading {
+  cursor: progress;
+}
+.btn-send.is-loading:hover {
+  background-color: #7c3aed;
+}
+
+.btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: btn-spinner-rotate 600ms linear infinite;
+}
+
+.btn-send.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+@keyframes btn-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .btn-clear {
