@@ -19,10 +19,6 @@ const server = http.createServer(async (req, res) => {
     if (staticSent) return
 
     if (req?.url === '/upload' && req?.method === 'POST') {
-      if (!(await directoryExists(UPLOAD_DIR))) {
-        throw new Error('Diretório de uploads não foi criado.')
-      }
-
       const contentLength = Number(req.headers['content-length'])
       const fileNotSent =
         req.headers['content-length'] !== undefined &&

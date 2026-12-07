@@ -57,6 +57,10 @@ export async function uploadStream(filename, stream) {
     throw new Error('UPLOAD_DIR não foi definido.')
   }
 
+  if (!(await directoryExists(UPLOAD_DIR))) {
+    throw new Error('Diretório para uploads não foi criado.')
+  }
+
   const tmpFileName = `${new Date().toISOString()}-${filename}`
   const tmpUploadDir = path.join(UPLOAD_DIR, tmpFileName)
   const safeFilename = path.basename(filename)
