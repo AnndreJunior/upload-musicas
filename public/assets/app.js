@@ -99,10 +99,9 @@ uploadForm.addEventListener('submit', async (event) => {
     return
   }
 
-  const failedFiles = []
-
   setSending(true)
 
+  const errorGroups = new Map()
   try {
     for (const file of selectedFiles) {
       try {
@@ -115,19 +114,36 @@ uploadForm.addEventListener('submit', async (event) => {
         })
 
         if (!response.ok) {
-          failedFiles.push(file.name)
+          let message = `Falha no envio (HTTP ${response.status})`
+
+          const data = await response.json()
+          if (data?.error) {
+            message = data.allowedFiles
+              ? `${data.error} Permitidos: ${data.allowedFiles}`
+              : data.error
+          }
+
+          const affectedFiles = errorGroups.get(message) ?? []
+          affectedFiles.push(file.name)
+          errorGroups.set(message, affectedFiles)
         }
-      } catch (err) {
-        console.error(err)
-        failedFiles.push(file.name)
+      } catch {
+        const message = 'Erro de rede ao tentar enviar o arquivo.'
+        const affectedFiles = errorGroups.get(message) ?? []
+        affectedFiles.push(file.name)
+        errorGroups.set(message, affectedFiles)
       }
     }
   } finally {
     setSending(false)
   }
 
-  if (failedFiles.length > 0) {
-    alert(`${failedFiles.length} músicas falharam: ${failedFiles.join(', ')}.`)
+  if (errorGroups.size > 0) {
+    const summary = [...errorGroups.entries()]
+      .map(([message, names]) => `• ${message}: ${names.join(', ')}`)
+      .join('\n')
+
+    alert(`Alguns arquivos falharam no upload:\n\n${summary}`)
   } else {
     alert('Todas as músicas foram enviadas com sucesso!')
   }
