@@ -1,11 +1,9 @@
 import http from 'node:http'
 import logger from './logger.js'
 import json from './json.js'
-import { directoryExists } from './file.js'
-import { mkdir, unlink, rename } from 'node:fs/promises'
-import { createWriteStream } from 'node:fs'
+import { directoryExists, uploadStream } from './file.js'
+import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
-import { pipeline } from 'node:stream/promises'
 import loadStaticFiles from './load-static-files.js'
 
 const ALLOWED_EXTENSIONS = new Set(['.mp3', '.m4a'])
@@ -51,21 +49,8 @@ const server = http.createServer(async (req, res) => {
         return
       }
 
-      const tmpFileName = `${new Date().toISOString()}-${filename}`
-      const tmpUploadDir = path.join(UPLOAD_DIR, tmpFileName)
-      const safeFilename = path.basename(filename)
-      const finalUploadDir = path.join(UPLOAD_DIR, safeFilename)
-
-      const writeStream = createWriteStream(tmpUploadDir)
-      try {
-        await pipeline(req, writeStream)
-        await rename(tmpUploadDir, finalUploadDir)
-
-        json(res, 200, { ok: true })
-      } catch (error) {
-        await unlink(tmpUploadDir).catch(() => {})
-        throw error
-      }
+      await uploadStream(filename, req)
+      json(res, 200, { ok: true })
       return
     }
 
