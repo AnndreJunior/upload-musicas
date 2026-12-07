@@ -50,7 +50,8 @@ const server = http.createServer(async (req, res) => {
       }
 
       await uploadStream(filename, req)
-      json(res, 200, { ok: true })
+      res.writeHead(204)
+      res.end()
       return
     }
 
